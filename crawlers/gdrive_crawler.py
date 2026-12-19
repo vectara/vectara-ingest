@@ -4,6 +4,7 @@ import logging
 import mimetypes
 import os
 import re
+import tempfile
 import warnings
 from datetime import datetime, timedelta
 from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
@@ -1089,7 +1090,7 @@ class UserWorker(object):
     def save_local_file(
         self, file_id: str, name: str, mime_type: Optional[str] = None
     ) -> Tuple[Optional[str], Optional[str]]:
-        """Download a Drive file to /tmp. Returns (local_path, error_reason);
+        """Download a Drive file to the system temp directory.
         on success error_reason is None, on failure local_path is None and
         error_reason names the failing stage so callers can surface it."""
         path, extension = os.path.splitext(name)
@@ -1099,7 +1100,7 @@ class UserWorker(object):
         if extension == '.':
             extension = ''
         sanitized_name = f"{slugify(path)}{extension}"
-        file_path = os.path.join("/tmp", sanitized_name)
+        file_path = os.path.join(tempfile.gettempdir(), sanitized_name)
         try:
             byte_stream, download_reason = self.download_or_export_file(file_id, mime_type)
             if byte_stream is None:
