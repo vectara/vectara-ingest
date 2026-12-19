@@ -1539,7 +1539,7 @@ class BoxCrawler(Crawler):
                     "automatic_object_spilling_enabled": True,
                     "object_spilling_config": json.dumps({
                         "type": "filesystem",
-                        "params": {"directory_path": "/tmp/ray_spill"}
+                        "params": {"directory_path": os.path.join(tempfile.gettempdir(), "ray_spill")}
                     }),
                     "enable_metrics_collection": False,  # Disable metrics collection
                 }
@@ -1740,7 +1740,7 @@ class BoxCrawler(Crawler):
                     "automatic_object_spilling_enabled": True,
                     "object_spilling_config": json.dumps({
                         "type": "filesystem",
-                        "params": {"directory_path": "/tmp/ray_spill"}
+                        "params": {"directory_path": os.path.join(tempfile.gettempdir(), "ray_spill")}
                     }),
                     "enable_metrics_collection": False,
                 }

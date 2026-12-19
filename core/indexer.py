@@ -779,12 +779,13 @@ class Indexer:
 
         # if file is going to download, then handle it as local file
         if self.url_triggers_download(url):
-            os.makedirs("/tmp", exist_ok=True)
+            temp_dir = tempfile.gettempdir()
+            os.makedirs(temp_dir, exist_ok=True)
             url_file_path = get_file_path_from_url(url)
             if not url_file_path:
                 logger.error(f"Failed to extract file path from URL {url}, skipping...")
                 return False
-            file_path = os.path.join("/tmp/" + url_file_path)
+            file_path = os.path.join(temp_dir, url_file_path)
 
             response = self.session.get(url, headers=get_headers(self.cfg), stream=True)
             if self._skip_if_429(response.status_code, response.headers.get('Retry-After'), url):
